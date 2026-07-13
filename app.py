@@ -31,8 +31,7 @@ if st.button("🔍 Run Hardware Diagnostics", use_container_width=True):
     with st.spinner("Analyzing sensor telemetry..."):
         
         # Package the inputs exactly how the AI was trained
-         
-input_data = pd.DataFrame([[air_temp, process_temp, rpm, torque, tool_wear]], 
+         input_data = pd.DataFrame([[air_temp, process_temp, rpm, torque, tool_wear]], 
                           columns=[
                               'Air temperature [K]', 
                               'Process temperature [K]', 
