@@ -31,23 +31,24 @@ if st.button("🔍 Run Hardware Diagnostics", use_container_width=True):
     with st.spinner("Analyzing sensor telemetry..."):
         
         # Package the inputs exactly how the AI was trained
-         input_data = pd.DataFrame([[air_temp, process_temp, rpm, torque, tool_wear]], 
-                          columns=[
-                              'Air temperature [K]', 
-                              'Process temperature [K]', 
-                              'Rotational speed [rpm]', 
-                              'Torque [Nm]', 
-                              'Tool wear [min]'
-                          ])
+        input_data = pd.DataFrame([[air_temp, process_temp, rpm, torque, tool_wear]], 
+                                  columns=['Air temperature [K]', 'Process temperature [K]', 
+                                           'Rotational speed [rpm]', 'Torque [Nm]', 'Tool wear [min]'])
+        
         # Scale the data using the saved scaler
         scaled_data = scaler.transform(input_data)
         
         # Make the prediction
         prediction = model.predict(scaled_data)
+        probability = model.predict_proba(scaled_data)
         
         st.markdown("### Diagnostic Result:")
-        # In this dataset, 1 = Failure, 0 = Normal
+        
+        # Display the result once
         if prediction[0] == 1:
             st.error("🚨 **CRITICAL WARNING:** Machine Failure Imminent! Shutdown recommended.")
         else:
             st.success("✅ **STATUS:** Normal Operation. All parameters within safe limits.")
+            
+        # Display the confidence for debugging
+        st.write(f"Confidence score: {probability[0][1]*100:.2f}% chance of failure")
